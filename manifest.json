@@ -1,0 +1,10 @@
+{
+  "name": "RAIIX",
+  "short_name": "RAIIX",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#080d16",
+  "theme_color": "#080d16",
+  "description": "RAIIX daily routine, fitness, business and English learning tracker",
+  "icons": []
+}

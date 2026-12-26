@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080d16">
+<meta name="description" content="Your personal daily routine, fitness, business and English learning tracker.">
+<link rel="manifest" href="manifest.json">
+<title>RAI Daily Routine</title>
+<style>
+:root{--bg:#080d16;--panel:#111a28;--panel2:#172336;--text:#f4f7fb;--muted:#9eacc0;--blue:#38bdf8;--gold:#e8bd68;--green:#42d392;--line:#26364b}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#0b1422,#080d16 45%);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,sans-serif;padding:env(safe-area-inset-top) 14px calc(24px + env(safe-area-inset-bottom));}
+.app{max-width:650px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;padding:18px 2px 12px}.brand{font-weight:900;letter-spacing:1.5px}.brand span{color:var(--blue)}.date{font-size:12px;color:var(--muted)}
+.hero{background:linear-gradient(135deg,#172b42,#111a28 70%);border:1px solid #29415d;border-radius:22px;padding:19px;margin:8px 0 15px}.eyebrow{font-size:11px;color:var(--blue);font-weight:800;letter-spacing:1.5px}.hero h1{font-size:25px;margin:8px 0 4px}.muted{color:var(--muted)}.progressline{height:9px;background:#26364b;border-radius:20px;overflow:hidden;margin:14px 0 7px}.progressline div{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--green));border-radius:20px;transition:.25s}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:12px 0}.stat{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:12px}.stat b{display:block;font-size:20px}.stat small{color:var(--muted)}
+.tabs{display:flex;gap:7px;overflow:auto;margin:15px 0}.tab{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:99px;padding:9px 14px;white-space:nowrap;font-weight:700}.tab.active{background:#12324a;border-color:var(--blue);color:#dff6ff}
+h2{font-size:17px;margin:20px 2px 10px}.section{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:13px;margin-bottom:10px}.item{display:flex;gap:11px;align-items:flex-start;padding:12px 2px;border-bottom:1px solid #223047}.item:last-child{border:0}.item input{accent-color:var(--green);width:20px;height:20px;margin-top:2px;flex-shrink:0}.item.done .task{color:#8292a8;text-decoration:line-through}.time{font-size:12px;color:var(--blue);font-weight:800;min-width:105px}.task{font-weight:650;font-size:14px}.note{font-size:12px;color:var(--muted);margin-top:3px}
+.btn{border:0;border-radius:13px;padding:12px 14px;background:var(--blue);color:#04111a;font-weight:850;width:100%;font-size:14px;margin-top:8px}.btn.secondary{background:#1c2b40;color:var(--text);border:1px solid var(--line)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.tile{background:var(--panel2);border:1px solid var(--line);border-radius:15px;padding:13px}.tile b{display:block;margin:5px 0}.tile small{color:var(--muted)}.field{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:#0b1421;color:var(--text);margin:6px 0 10px}
+.hidden{display:none!important}.footer{text-align:center;color:var(--muted);font-size:11px;padding:18px 0}.pill{font-size:11px;background:#17354a;color:#9be2ff;padding:5px 8px;border-radius:20px}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top"><div class="brand">RAI<span>IX</span></div><div class="date" id="today"></div></header>
+<section class="hero">
+<div class="eyebrow">YOUR PERSONAL ROUTINE SYSTEM</div>
+<h1>आज का दिन बेहतर बनाओ. 💪</h1>
+<div class="muted" id="greeting">Fitness · Business · English · Growth</div>
+<div class="progressline"><div id="bar"></div></div>
+<div style="display:flex;justify-content:space-between;font-size:12px"><b id="percent">0% पूरा</b><span class="muted" id="count">0 / 0 tasks</span></div>
+</section>
+<div class="stats">
+<div class="stat"><b id="doneStat">0</b><small>पूरे काम</small></div>
+<div class="stat"><b id="leftStat">0</b><small>बाकी काम</small></div>
+<div class="stat"><b id="streakStat">0 🔥</b><small>स्ट्रीक दिन</small></div>
+</div>
+<nav class="tabs">
+<button class="tab active" data-tab="routine">रूटीन</button><button class="tab" data-tab="focus">लक्ष्य</button><button class="tab" data-tab="report">रिपोर्ट</button><button class="tab" data-tab="settings">सेटिंग</button>
+</nav>
+<main id="routine">
+<h2>आज की टाइमटेबल</h2>
+<div id="tasks"></div>
+<button class="btn secondary" id="reset">आज की चेकलिस्ट रीसेट करें</button>
+</main>
+<main id="focus" class="hidden">
+<h2>आपके मुख्य लक्ष्य</h2>
+<div class="grid">
+<div class="tile">🏋️ <b>Body Transformation</b><small>जिम, कार्डियो, डाइट और रिकवरी</small></div>
+<div class="tile">🛍️ <b>Business Growth</b><small>Shopify, प्रोडक्ट रिसर्च, मार्केटिंग</small></div>
+<div class="tile">🇬🇧 <b>English Learning</b><small>Grammar, vocabulary, speaking, listening</small></div>
+<div class="tile">💻 <b>Skill Development</b><small>AI tools, computer, sales, communication</small></div>
+<div class="tile">❤️ <b>Family & Home</b><small>परिवार और घर के काम</small></div>
+<div class="tile">😴 <b>Sleep & Recovery</b><small>रात 10 बजे सोना, 7.5 घंटे नींद</small></div>
+</div>
+<h2>आज का बिजनेस टारगेट</h2><input class="field" id="businessGoal" placeholder="उदाहरण: 2 प्रोडक्ट लिस्टिंग पूरी करनी है"><button class="btn" id="saveGoal">लक्ष्य सेव करें</button>
+<h2>आज की English Practice</h2><input class="field" id="englishGoal" placeholder="उदाहरण: 10 नए शब्द + 5 वाक्य"><button class="btn secondary" id="saveEnglish">English लक्ष्य सेव करें</button>
+</main>
+<main id="report" class="hidden">
+<h2>आज की रिपोर्ट</h2><div class="section"><div class="muted">आज की प्रगति</div><h1 id="reportPercent">0%</h1><div id="reportText">शुरुआत करें और काम पूरे करते जाएं।</div></div>
+<h2>साप्ताहिक सारांश</h2><div class="grid"><div class="tile"><b id="weekDone">0</b><small>इस डिवाइस पर पूरे किए काम</small></div><div class="tile"><b id="weekDays">0</b><small>गतिविधि वाले दिन</small></div></div>
+</main>
+<main id="settings" class="hidden">
+<h2>रिमाइंडर सेटिंग</h2><div class="section"><p class="muted">नोटिफिकेशन की अनुमति दें। फोन और ब्राउज़र की सेटिंग के अनुसार रिमाइंडर काम करेंगे।</p><button class="btn" id="notify">नोटिफिकेशन चालू करें</button><p class="note" id="notifyStatus">अभी अनुमति चेक नहीं की गई।</p></div>
+<h2>आपकी रूटीन</h2><div class="section"><p class="muted">यह ऐप आपकी तय की हुई टाइमटेबल के अनुसार है। चेकलिस्ट का डेटा इसी फोन/ब्राउज़र में सेव रहता है।</p><button class="btn secondary" id="export">मेरा डेटा डाउनलोड करें</button></div>
+</main>
+<div class="footer">RAIIX · आपका दिन, आपकी प्रगति</div>
+</div>
+<script>
+const schedule=[
+["5:30 AM","उठना और पानी पीना",""],
+["5:45 AM","फ्रेश होना और तैयार होना",""],
+["6:00 AM","जॉगिंग / वॉकिंग","हल्का कार्डियो"],
+["6:45 AM","स्ट्रेचिंग और मोबिलिटी",""],
+["7:00 AM","नहाना और हेल्दी नाश्ता",""],
+["7:30–8:10 AM","English Learning","Grammar और Vocabulary"],
+["8:10–8:40 AM","Self-care और दिन की तैयारी",""],
+["9:00–10:00 AM","निजी काम / घर की तैयारी",""],
+["10:00 AM–12:00 PM","बिजनेस और Shopify","Store management / Product research"],
+["12:00–1:00 PM","स्किल डेवलपमेंट","AI tools / Computer / Sales"],
+["1:00–2:00 PM","लंच और आराम",""],
+["2:00–3:00 PM","बिजनेस मार्केटिंग","Content / Social media / Marketing"],
+["3:00–4:00 PM","English और Computer Skills","Speaking / Grammar / Practice"],
+["4:00–5:00 PM","परिवार और घर के काम",""],
+["5:00–6:00 PM","आराम और प्री-वर्कआउट","हल्का स्नैक"],
+["6:00–7:30 PM","जिम","Strength training"],
+["7:30–8:00 PM","नहाना और रिकवरी",""],
+["8:00–8:30 PM","रात का खाना",""],
+["8:30–9:15 PM","बिजनेस रिव्यू","Orders / खर्च / अगले कदम"],
+["9:15–9:45 PM","अगले दिन की प्लानिंग","फोन और स्क्रीन कम करें"],
+["10:00 PM","सोना","7.5 घंटे की नींद का लक्ष्य"]
+]
+const todayKey=()=>new Date().toISOString().slice(0,10);
+let data=JSON.parse(localStorage.getItem("raiRoutine")||"{}");
+function day(){if(!data[todayKey()])data[todayKey()]={checks:{},businessGoal:"",englishGoal:""};return data[todayKey()]}
+function save(){localStorage.setItem("raiRoutine",JSON.stringify(data));render()}
+function render(){
+ const d=day(),done=Object.values(d.checks).filter(Boolean).length,total=schedule.length,p=Math.round(done/total*100);
+ document.getElementById("tasks").innerHTML="";
+ let last="";
+ schedule.forEach((t,i)=>{
+  const group=i<8?"सुबह की रूटीन":i<14?"पढ़ाई और बिजनेस":i<18?"शाम और जिम":"रात की रूटीन";
+  if(group!==last){const h=document.createElement("h2");h.textContent=group;document.getElementById("tasks").appendChild(h);last=group}
+  const row=document.createElement("label");row.className="section item"+(d.checks[i]?" done":"");
+  row.innerHTML=`<input type="checkbox" ${d.checks[i]?"checked":""}><div style="flex:1"><div class="time">${t[0]}</div><div class="task">${t[1]}</div><div class="note">${t[2]}</div></div>`;
+  row.querySelector("input").addEventListener("change",e=>{d.checks[i]=e.target.checked;save()});
+  document.getElementById("tasks").appendChild(row);
+ });
+ document.getElementById("bar").style.width=p+"%";document.getElementById("percent").textContent=p+"% पूरा";document.getElementById("count").textContent=done+" / "+total+" tasks";document.getElementById("doneStat").textContent=done;document.getElementById("leftStat").textContent=total-done;document.getElementById("reportPercent").textContent=p+"%";
+ document.getElementById("reportText").textContent=p===100?"शानदार! आज के सभी काम पूरे हुए।":done?"अच्छी प्रगति जारी रखें।":"शुरुआत करें और काम पूरे करते जाएं।";
+ document.getElementById("businessGoal").value=d.businessGoal||"";document.getElementById("englishGoal").value=d.englishGoal||"";
+ const days=Object.keys(data).sort().slice(-7);document.getElementById("weekDone").textContent=days.reduce((n,k)=>n+Object.values(data[k].checks||{}).filter(Boolean).length,0);document.getElementById("weekDays").textContent=days.filter(k=>Object.values(data[k].checks||{}).some(Boolean)).length;
+ let streak=0;for(let i=0;i<60;i++){let dt=new Date();dt.setDate(dt.getDate()-i);let k=dt.toISOString().slice(0,10);if(data[k]&&Object.values(data[k].checks||{}).some(Boolean))streak++;else if(i>0)break;}document.getElementById("streakStat").textContent=streak+" 🔥";
+}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));b.classList.add("active");["routine","focus","report","settings"].forEach(id=>document.getElementById(id).classList.toggle("hidden",id!==b.dataset.tab));});
+document.getElementById("reset").onclick=()=>{if(confirm("आज की चेकलिस्ट रीसेट करें?")){day().checks={};save()}};
+document.getElementById("saveGoal").onclick=()=>{day().businessGoal=document.getElementById("businessGoal").value;save();alert("बिजनेस लक्ष्य सेव हो गया।")};
+document.getElementById("saveEnglish").onclick=()=>{day().englishGoal=document.getElementById("englishGoal").value;save();alert("English लक्ष्य सेव हो गया।")};
+document.getElementById("notify").onclick=async()=>{if(!("Notification"in window)){document.getElementById("notifyStatus").textContent="इस ब्राउज़र में नोटिफिकेशन उपलब्ध नहीं हैं।";return}let p=await Notification.requestPermission();document.getElementById("notifyStatus").textContent=p==="granted"?"नोटिफिकेशन अनुमति मिल गई।":"अनुमति नहीं मिली।"};
+document.getElementById("export").onclick=()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="rai-daily-routine-data.json";a.click();URL.revokeObjectURL(a.href)};
+document.getElementById("today").textContent=new Date().toLocaleDateString("hi-IN",{weekday:"short",day:"numeric",month:"short",year:"numeric"});
+if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+render();
+</script>
+</body></html>
